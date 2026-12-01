@@ -37,6 +37,21 @@ These are personal preferences that apply to every project I work on.
 - Prefer unit tests for isolated logic and integration tests for system boundaries.
 - Never mock what you can test with a real implementation.
 
+## E-mail (every project)
+
+The no-reply address and the SMTP relay are shared by all unit systems, so every e-mail
+must say which system sent it — the recipient must find it in their inbox at a glance.
+Reference implementation: `tip-camunda` `MailService` (nti/tip).
+
+- Sender display name: `Sistema <NAME> - noreply`, address from config (`no-reply@embrapa.br`).
+  Name configurable via env, but a blank value falls back to the default — never send unnamed.
+- Subject prefix `[<NAME>] ` on every message (do not duplicate if already present).
+- Footer: "Mensagem automática do Sistema <NAME> – Embrapa Mandioca e Fruticultura. Não responda a este e-mail…"
+- Relay (CNPMF): `piata.cnpmf.embrapa.br:25`, no auth — always via env vars, never hardcoded.
+- Dev guard: refuse to start when the SMTP host is not local (mailpit/localhost) unless
+  `<SYSTEM>_MAIL_SMTP_REAL_PERMITIDO=true` (set only in production).
+- Tests (GreenMail or Mailpit) must assert sender name, subject prefix and blank-name fallback.
+
 ## Git Branching Strategy
 
 Always follow this GitFlow by default across all projects. Suggest deviations only when the user explicitly requests them (e.g., "skip to alpha").
